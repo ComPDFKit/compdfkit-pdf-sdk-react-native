@@ -1,3 +1,17 @@
+## 3.3.0
+1. Added support for ComPDF SDK for iOS V3.3.0.
+2. Added support for ComPDF SDK for Android V3.3.0.
+3. Migrated iOS native SDK integration to Swift Package Manager (SwiftPM) and removed CocoaPods support.
+4. Added Expo config plugin options `spmPath`, `spmUrl`, and `spmBranch` for specifying the Swift Package source; the `useGitPods` option is deprecated.
+5. Fixed a potential crash on Android when document image type detection and page rendering execute concurrently.
+6. Fixed an issue on Android where the text searcher could continue accessing invalid text data after a page text object was closed or reloaded.
+7. Fixed a potential infinite recursion crash on Android when reading PDF outlines containing circular references.
+8. Fixed a crash on Android when signature verification reports contained Chinese signature field names.
+9. Fixed image export failures, undo failures after text replacement, and several memory leaks during content editing on iOS.
+10. Fixed issues on iOS with reading options and determining the selected index in combo box and list box form fields.
+11. Fixed lost transparency in image watermarks and dark edges in semi-transparent document background images on iOS.
+12. Fixed an issue on iOS where saving reported success without permission to change security settings, as well as potential crashes in some certificate operations and UI hangs during timestamp requests.
+
 ## 3.2.1
 1. Added support for ComPDF SDK for iOS V3.2.1.
 2. Added support for ComPDF SDK for Android V3.2.1.

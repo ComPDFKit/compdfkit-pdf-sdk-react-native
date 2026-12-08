@@ -16,14 +16,9 @@ end
 
 target 'CompdfkitPdfExample' do
   config = use_native_modules!
-  if ENV['COMPDFKIT_IOS_LOCAL'] == '1'
-    # Pre-release SDK synced from the iOS SDK repository into example/vendor (git-ignored).
-    pod 'ComPDFKit', :path => '../vendor/compdfkit-ios-3.2.0/ComPDFKit'
-    pod 'ComPDFKit_Tools', :path => '../vendor/compdfkit-ios-3.2.0/ComPDFKit_Tools'
-  else
-    pod 'ComPDFKit', :git => 'https://github.com/ComPDFKit/compdfkit-pdf-sdk-ios-swift.git', :tag => '3.2.1'
-    pod 'ComPDFKit_Tools', :git => 'https://github.com/ComPDFKit/compdfkit-pdf-sdk-ios-swift.git', :tag => '3.2.1'
-  end
+  # ComPDFKit & ComPDFKit_Tools are resolved automatically via Swift Package Manager
+  # in react-native-compdfkit-pdf.podspec. For local/pre-release testing, pass
+  # COMPDFKIT_IOS_SPM_PATH or COMPDFKIT_IOS_SPM_BRANCH when running `pod install`.
 
   use_react_native!(
     :path => config[:reactNativePath],

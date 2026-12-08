@@ -66,20 +66,11 @@ CI=1 npx expo prebuild --clean
 
 This command generates the `ios` and `android` folders and applies the ComPDFKit plugin.
 
-## Verify that the iOS plugin ran
+## Verify that the iOS integration is ready
 
-After prebuild completes, open `ios/Podfile`.
+`ComPDFKit` and `ComPDFKit_Tools` are now resolved automatically via Swift Package Manager by `react-native-compdfkit-pdf.podspec`, so no manual `pod 'ComPDFKit'` entries are required in `ios/Podfile`.
 
-You should see a generated block similar to the following under `use_expo_modules!`:
-
-```ruby
-# @generated begin compdfkit-react-native-ios-pods
-pod 'ComPDFKit', :podspec => 'https://file.compdf.com/cocoapods/ios/compdfkit_pdf_sdk/2.6.4/ComPDFKit.podspec'
-pod 'ComPDFKit_Tools', :podspec => 'https://file.compdf.com/cocoapods/ios/compdfkit_pdf_sdk/2.6.4/ComPDFKit_Tools.podspec'
-# @generated end compdfkit-react-native-ios-pods
-```
-
-If this block is present, the plugin is working correctly and no manual Podfile changes are required.
+After prebuild completes, open `ios/Podfile` and confirm any legacy `compdfkit-react-native-ios-pods` block has been removed. When `pod install` runs, `[ComPDFKit SPM]` automatically registers the Swift package and configures framework embedding.
 
 ## Set up EAS for cloud builds
 

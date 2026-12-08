@@ -1,63 +1,86 @@
 const { createRunOncePlugin, withPodfile } = require("@expo/config-plugins");
-const { mergeContents } = require("@expo/config-plugins/build/utils/generateCode");
+const {
+  mergeContents,
+  removeContents,
+} = require("@expo/config-plugins/build/utils/generateCode");
 
 const { resolveOptions } = require("./options");
 const { getPackageVersion } = require("./version");
 
 const PACKAGE_NAME = "@compdfkit_pdf_sdk/react_native";
-const PLUGIN_TAG = "compdfkit-react-native-ios-pods";
-const IOS_GIT_SOURCE =
-  "https://github.com/ComPDFKit/compdfkit-pdf-sdk-ios-swift.git";
-const IOS_PODSPEC_BASE_URL =
-  "https://file.compdf.com/cocoapods/ios/compdfkit_pdf_sdk";
+const LEGACY_PODS_TAG = "compdfkit-react-native-ios-pods";
+const SPM_ENV_TAG = "compdfkit-react-native-ios-spm";
 
-function getPodLines(options) {
-  if (options.useGitPods) {
-    return [
-      `  pod 'ComPDFKit', :git => '${IOS_GIT_SOURCE}', :tag => '${options.version}'`,
-      `  pod 'ComPDFKit_Tools', :git => '${IOS_GIT_SOURCE}', :tag => '${options.version}'`,
-    ].join("\n");
-  }
-
-  return [
-    `  pod 'ComPDFKit', :podspec => '${IOS_PODSPEC_BASE_URL}/${options.version}/ComPDFKit.podspec'`,
-    `  pod 'ComPDFKit_Tools', :podspec => '${IOS_PODSPEC_BASE_URL}/${options.version}/ComPDFKit_Tools.podspec'`,
-  ].join("\n");
+function escapeRubySingleQuoted(value) {
+  return value.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
 
-function assertExpectedPodfileShape(contents) {
-  const expoModulesIndex = contents.indexOf("use_expo_modules!");
-  if (expoModulesIndex === -1) {
+function getSpmEnvLines(options) {
+  const lines = [];
+  if (options.spmPath) {
+    lines.push(
+      `ENV['COMPDFKIT_IOS_SPM_PATH'] ||= '${escapeRubySingleQuoted(options.spmPath)}'`
+    );
+  }
+  if (options.spmUrl) {
+    lines.push(
+      `ENV['COMPDFKIT_IOS_SPM_URL'] ||= '${escapeRubySingleQuoted(options.spmUrl)}'`
+    );
+  }
+  if (options.spmBranch) {
+    lines.push(
+      `ENV['COMPDFKIT_IOS_SPM_BRANCH'] ||= '${escapeRubySingleQuoted(options.spmBranch)}'`
+    );
+  }
+  if (options.version) {
+    lines.push(
+      `ENV['COMPDFKIT_IOS_SPM_VERSION'] ||= '${escapeRubySingleQuoted(options.version)}'`
+    );
+  }
+  return lines.join("\n");
+}
+
+function updatePodfileContents(src, options) {
+  // Always strip legacy CocoaPods pod lines injected by earlier plugin versions
+  // to prevent duplicate framework / "Multiple commands produce" errors.
+  let contents = removeContents({
+    tag: LEGACY_PODS_TAG,
+    src,
+  }).contents;
+
+  const envLines = getSpmEnvLines(options);
+  if (!envLines) {
+    return removeContents({
+      tag: SPM_ENV_TAG,
+      src: contents,
+    }).contents;
+  }
+
+  const anchor = /platform\s+:ios\b|use_expo_modules!/;
+  if (!anchor.test(contents)) {
     throw new Error(
-      `[${PACKAGE_NAME}] Failed to update ios/Podfile: could not find the "use_expo_modules!" anchor.`
+      `[${PACKAGE_NAME}] Failed to update ios/Podfile: could not find a "platform :ios" or "use_expo_modules!" anchor.`
     );
   }
 
-  const nativeModulesIndex = contents.indexOf("use_native_modules!");
-  if (nativeModulesIndex !== -1 && nativeModulesIndex < expoModulesIndex) {
-    throw new Error(
-      `[${PACKAGE_NAME}] Failed to update ios/Podfile: expected "use_expo_modules!" to appear before "use_native_modules!".`
-    );
-  }
+  return mergeContents({
+    tag: SPM_ENV_TAG,
+    src: contents,
+    newSrc: envLines,
+    anchor,
+    offset: 0,
+    comment: "#",
+  }).contents;
 }
 
 const withComPDFKitIOS = (config, userOptions) => {
   const options = resolveOptions(userOptions);
 
   return withPodfile(config, (podfileConfig) => {
-    assertExpectedPodfileShape(podfileConfig.modResults.contents);
-
-    const result = mergeContents({
-      tag: PLUGIN_TAG,
-      src: podfileConfig.modResults.contents,
-      newSrc: getPodLines(options),
-      anchor: /use_expo_modules!/,
-      offset: 1,
-      comment: "#",
-    });
-
-    podfileConfig.modResults.contents = result.contents;
-
+    podfileConfig.modResults.contents = updatePodfileContents(
+      podfileConfig.modResults.contents,
+      options
+    );
     return podfileConfig;
   });
 };
@@ -67,3 +90,4 @@ module.exports = createRunOncePlugin(
   PACKAGE_NAME,
   getPackageVersion()
 );
+module.exports.updatePodfileContents = updatePodfileContents;

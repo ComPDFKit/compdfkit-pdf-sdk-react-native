@@ -1,6 +1,6 @@
 {
   "name": "@compdfkit_pdf_sdk/react_native",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "description": "ComPDFKit for React Native is a comprehensive SDK that allows you to quickly add PDF functionality to Android, iOS, and React Native applications.",
   "main": "./lib/commonjs/src/index.js",
   "module": "./lib/module/src/index.js",
@@ -15,7 +15,8 @@
       "require": "./lib/commonjs/src/index.js",
       "default": "./lib/commonjs/src/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./app.plugin.js": "./app.plugin.js"
   },
   "files": [
     "app.plugin.js",
@@ -116,7 +117,7 @@
   "release-it": {
     "git": {
       "commitMessage": "chore: release ${version}",
-      "tagName": "v${version}"
+      "tagName": "RN_${version}"
     },
     "npm": {
       "publish": true

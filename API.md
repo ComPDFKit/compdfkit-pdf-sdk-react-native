@@ -1483,7 +1483,7 @@ Parameters:
 
 | Name     | Type   | Description                                                                                                                                                                                                                  |
 | -------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| xfdfFile | string | Path of the XFDF file to be imported.``The Android platform supports the following paths：``- **assets file**:'file:///android_assets/test.xfdf'``- **file path**: '/data/xxx.xfdf'``- **Uri**: 'content://xxxx' |
+| xfdfFile | string | Path of the XFDF file to be imported.``The Android platform supports the following paths:``- **assets file**:'file:///android_assets/test.xfdf'``- **file path**: '/data/xxx.xfdf'``- **Uri**: 'content://xxxx' |
 
 Returns a Promise.
 
@@ -1523,7 +1523,7 @@ Promise Parameters:
 
 | Name   | Type    | Description |
 | ------ | ------- | ----------- |
-| result | boolean | true、false |
+| result | boolean | true, false |
 
 ```tsx
 const removeResult = await pdfReaderRef.current?.removeAllAnnotations();
@@ -1722,7 +1722,7 @@ Parameters:
 
 | Name     | Type   | Description                                                                                                                                                                                                                                        |
 | -------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| xfdfFile | string | Path of the XFDF file to be imported.The Android platform supports the following paths：`<br>`- **assets file**:'file:///android_assets/test.xfdf'`<br>`- **file path**: '/data/xxx.xfdf'`<br>`- **Uri**: 'content://xxxx' |
+| xfdfFile | string | Path of the XFDF file to be imported.The Android platform supports the following paths:`<br>`- **assets file**:'file:///android_assets/test.xfdf'`<br>`- **file path**: '/data/xxx.xfdf'`<br>`- **Uri**: 'content://xxxx' |
 
 Returns a Promise.
 

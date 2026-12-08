@@ -987,7 +987,7 @@ class RCTCPDFView: UIView, CPDFViewBaseControllerDelete {
       let encryptAlgo : String = self.getValue(from: _info, key: "encrypt_algo", defaultValue: "rc4")
       
       var level: Int = 0
-      // Encryption mode, the type passed in is：rc4, aes128, aes256, noEncryptAlgo
+      // Encryption mode, the type passed in is: rc4, aes128, aes256, noEncryptAlgo
       switch encryptAlgo {
       case "rc4":
         level = 0

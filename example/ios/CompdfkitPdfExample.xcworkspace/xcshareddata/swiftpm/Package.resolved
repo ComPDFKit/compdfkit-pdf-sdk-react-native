@@ -1,0 +1,15 @@
+{
+  "originHash" : "ac26533d28c2c92fee5209f70d3ca814ead344e272cdca0af4ee174cff280534",
+  "pins" : [
+    {
+      "identity" : "compdfkit-pdf-sdk-apple-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ComPDFKit/compdfkit-pdf-sdk-apple-package.git",
+      "state" : {
+        "revision" : "db45c35dc943b353204d0138ce08718f980a7f14",
+        "version" : "3.3.0"
+      }
+    }
+  ],
+  "version" : 3
+}

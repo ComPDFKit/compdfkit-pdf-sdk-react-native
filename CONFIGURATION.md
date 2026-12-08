@@ -1,10 +1,10 @@
 ## CPDFConfiguration Descriptions
 
-This guide describes the configuration used by ComPDFKit for React Native **3.2.1**. React Native passes configuration JSON to the native Android and iOS SDKs. A field can be valid in React Native but have no effect on an older native SDK. The native and Flutter examples below are included for reference.
+This guide describes the configuration used by ComPDFKit for React Native **3.3.0**. React Native passes configuration JSON to the native Android and iOS SDKs. A field can be valid in React Native but have no effect on an older native SDK. The native and Flutter examples below are included for reference.
 
 This configuration is only effective when you are using the default PDF view interfaces provided by the **ComPDFKit_Tools** module on **Android** and **iOS** platforms. **React Native** and **Flutter** already include the **ComPDFKit_Tools** module by default.
 
-* **Android:** `CPDFDocumentActivity`、`CPDFDocumentFragment`
+* **Android:** `CPDFDocumentActivity`, `CPDFDocumentFragment`
 * **iOS:** `CPDFViewController`
 
 ### Usage Examples
@@ -240,8 +240,8 @@ Configure annotation-related settings, such as enabling types displayed in the a
 | Explicit `false` with no list, or explicit `[]` without `true` | Intercepts nothing. An explicit `false` with a non-empty list still allows the listed actions. |
 | Both new fields omitted | Enabled legacy flags are copied to the new list as `note` and `link`; the legacy flags are preserved for older native SDKs. |
 
-**Android:** The default dependency is `com.compdf:compdfkit-tools:3.2.1-SNAPSHOT`.
-Make the snapshot available in your local Maven repository before running `yarn --cwd example build:android`. Only Note and Link have supported default actions for interception. Other taps remain native selection or editing gestures. A Note has no default edit action in viewer mode, so use annotation mode to demonstrate Note interception.
+**Android:** The default dependency is `com.compdf:compdfkit-tools:3.3.0`.
+It resolves from Maven Central, so no local snapshot setup is required before running `yarn --cwd example build:android`. Only Note and Link have supported default actions for interception. Other taps remain native selection or editing gestures. A Note has no default edit action in viewer mode, so use annotation mode to demonstrate Note interception.
 
 **iOS:** React Native forwards the JSON; behavior depends on the installed Tools
 framework. The example's stock iOS `3.2.0` Pods expose only the legacy Note/Link
@@ -352,7 +352,7 @@ const configuration = ComPDFKit.getDefaultConfig({
 | colorAlpha  | int    | 128                                                   | Opacity of the fill color and border color<br />Range: 0~255         |
 | borderWidth | int    | 2                                                     | Width of the border<br />Value range: 1~10                           |
 | borderStyle | obj    | {<br /> "style": "solid",<br /> "dashGap": 8.0<br />} | Border style:`dashed` or `solid`                                 |
-| style       | string | solid                                                 | `dashed`，`solid`                                                |
+| style       | string | solid                                                 | `dashed`, `solid`                                                |
 | dashGap     | double | 8.0                                                   | Dashed gap, only style=`dashed` is valid.<br />value range:0.0~8.0 |
 
 * circle
@@ -407,7 +407,7 @@ const configuration = ComPDFKit.getDefaultConfig({
 | Name           | Type    | Example   | Description                                                                               |
 | -------------- | ------- | --------- | ----------------------------------------------------------------------------------------- |
 | fontColor      | string  | "#1460F3" | text color                                                                                |
-| fontColorAlpha | int     | 255       | text color opacity.<br />value range：0~255                                               |
+| fontColorAlpha | int     | 255       | text color opacity.<br />value range: 0~255                                               |
 | fontSize       | int     | 30        | font size`<br>`value range:1~100                                                        |
 | isBold         | boolean | false     | Whether the font is bold.                                                                 |
 | isItalic       | boolean | false     | Is the font italicized.                                                                   |
@@ -542,7 +542,7 @@ Switch to content editing mode to edit text and images. This configuration optio
 | Name           | Type    | Example   | Description                                                                               |
 | -------------- | ------- | --------- | ----------------------------------------------------------------------------------------- |
 | fontColor      | string  | "#1460F3" | text color                                                                                |
-| fontColorAlpha | int     | 255       | text color opacity.<br />value range：0~255                                               |
+| fontColorAlpha | int     | 255       | text color opacity.<br />value range: 0~255                                               |
 | fontSize       | int     | 30        | font size`<br>`value range:1~100                                                        |
 | isBold         | boolean | false     | Whether the font is bold.                                                                 |
 | isItalic       | boolean | false     | Is the font italicized.                                                                   |

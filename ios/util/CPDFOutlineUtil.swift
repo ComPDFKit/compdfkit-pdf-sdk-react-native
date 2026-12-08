@@ -155,23 +155,23 @@ class CPDFOutlineUtil {
         }
 
         guard let parentOutline = parentOutline else {
-            CPDFUtil.log("Not found parent outline！！")
+            CPDFUtil.log("Not found parent outline!!")
             return false
         }
 
         guard pageIndex >= 0,
               pageIndex < document.pageCount else {
-            CPDFUtil.log("Insert outline page index is out of range！！")
+            CPDFUtil.log("Insert outline page index is out of range!!")
             return false
         }
         var insertIndex = insertIndex
         if(insertIndex == -1){
-            CPDFUtil.log("Insert index is -1, will insert at the end！！")
+            CPDFUtil.log("Insert index is -1, will insert at the end!!")
             insertIndex = Int(parentOutline.numberOfChildren)
         }
 
         guard let outline = parentOutline.insertChild(at: UInt(insertIndex)) else {
-            CPDFUtil.log("Insert outline failed！！")
+            CPDFUtil.log("Insert outline failed!!")
             return false
         }
 
@@ -186,7 +186,7 @@ class CPDFOutlineUtil {
 
         outline.label = title
         
-        CPDFUtil.log("Insert outline success！！")
+        CPDFUtil.log("Insert outline success!!")
         return true
     }
     
@@ -210,12 +210,12 @@ class CPDFOutlineUtil {
         }
         
         guard let outline = findOutlineByUuid(document: document, uuid: uuid) else {
-            CPDFUtil.log("Not found outline to update！！")
+            CPDFUtil.log("Not found outline to update!!")
             return false
         }
         guard pageIndex >= 0,
               pageIndex < document.pageCount else {
-            CPDFUtil.log("update outline page index is out of range！！")
+            CPDFUtil.log("update outline page index is out of range!!")
             return false
         }
         
@@ -238,12 +238,12 @@ class CPDFOutlineUtil {
         }
         
         guard let outline = findOutlineByUuid(document: document, uuid: uuid) else {
-            CPDFUtil.log("Not found outline to move！！")
+            CPDFUtil.log("Not found outline to move!!")
             return false
         }
         
         guard let parentOutline = findOutlineByUuid(document: document, uuid: newParentUUid) else {
-            CPDFUtil.log("Not found new parent outline to move！！")
+            CPDFUtil.log("Not found new parent outline to move!!")
             return false
         }
         var index = insertIndex;

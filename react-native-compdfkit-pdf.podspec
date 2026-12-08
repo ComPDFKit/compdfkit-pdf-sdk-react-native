@@ -1,4 +1,5 @@
 require "json"
+require_relative "ios/compdfkit_spm"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
@@ -15,8 +16,13 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 
-  s.dependency "ComPDFKit"
-  s.dependency "ComPDFKit_Tools"
+  s.libraries    = "z", "c++"
+  s.frameworks   = "QuartzCore", "CoreMedia", "MediaPlayer", "AVFoundation",
+                   "CoreGraphics", "Foundation", "MobileCoreServices",
+                   "SystemConfiguration", "UIKit"
+
+  # Resolve ComPDFKit & ComPDFKit_Tools via Swift Package Manager (single product "ComPDFKit").
+  compdfkit_spm_activate!(s, version: package["version"])
   # React Native >= 0.71 provides this helper; it wires the dependencies required by the New Architecture.
   install_modules_dependencies(s)
 end
