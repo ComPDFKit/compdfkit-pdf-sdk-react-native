@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ComPDFKit/compdfkit-pdf-sdk-apple-package.git",
       "state" : {
-        "revision" : "db45c35dc943b353204d0138ce08718f980a7f14",
-        "version" : "3.3.0"
+        "revision" : "01be8e03c90ddbed6467e917db8893502704ff2b",
+        "version" : "3.4.0"
       }
     }
   ],

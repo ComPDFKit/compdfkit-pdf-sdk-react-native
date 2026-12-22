@@ -22,13 +22,14 @@ buildscript {
 
 allprojects {
   repositories {
-    mavenLocal {
-      content {
-        includeGroup "com.compdf"
-      }
-    }
     google()
     mavenCentral()
+    maven {
+      url 'https://maven.compdf.com/repository/maven-releases/'
+      content {
+        includeGroup 'com.compdf'
+      }
+    }
   }
 }
 

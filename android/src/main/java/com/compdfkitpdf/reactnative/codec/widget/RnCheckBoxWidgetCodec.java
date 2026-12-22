@@ -32,7 +32,7 @@ public class RnCheckBoxWidgetCodec extends RnBaseWidgetCodec {
     map.putString("type", "checkBox");
     map.putBoolean("isChecked", checkboxWidget.isChecked());
     map.putString("checkStyle", RnEnumConverter.checkStyleToString(checkboxWidget.getCheckStyle()));
-    map.putString("checkColor", RnAppUtils.toHexColor(checkboxWidget.getCheckColor()));
+    map.putString("checkColor", RnAppUtils.toHexColor(checkboxWidget.getColor()));
   }
 
 

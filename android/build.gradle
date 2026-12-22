@@ -65,9 +65,14 @@ android {
 }
 
 repositories {
-  mavenLocal()
-  mavenCentral()
   google()
+  mavenCentral()
+  maven {
+    url 'https://maven.compdf.com/repository/maven-releases/'
+    content {
+      includeGroup 'com.compdf'
+    }
+  }
 }
 
 configurations.matching { config ->
@@ -78,11 +83,23 @@ configurations.matching { config ->
   exclude group: "androidx.window", module: "window-core-android"
 }
 
+// The standalone build uses an older Gradle/AGP than the consuming app. Newer
+// androidx.window releases pulled by react-android publish Kotlin Multiplatform
+// metadata this toolchain cannot resolve, and this library does not use them.
+// When built inside an app, the app's own toolchain resolves them normally.
+if (rootProject == project) {
+  configurations.configureEach {
+    exclude group: "androidx.window", module: "window"
+    exclude group: "androidx.window", module: "window-core"
+    exclude group: "androidx.window", module: "window-core-android"
+  }
+}
+
 dependencies {
   compileOnly fileTree(include: ['*.jar','*.aar'], dir: 'libs')
   implementation "com.facebook.react:react-android:+"
 
-  api("com.compdf:compdfkit-tools:3.3.0")
+  api("com.compdf:compdfkit-tools:3.4.0")
 
   api 'com.github.bumptech.glide:glide:4.15.1'
   annotationProcessor 'com.github.bumptech.glide:compiler:4.15.1'

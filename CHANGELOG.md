@@ -1,3 +1,10 @@
+## 3.4.0
+1. Added support for ComPDF SDK for iOS V3.4.0.
+2. Added support for ComPDF SDK for Android V3.4.0 (`com.compdf:compdfkit-tools:3.4.0`).
+3. Migrated Android native Maven dependencies to the ComPDF Maven repository (`https://maven.compdf.com/repository/maven-releases/`) and updated the Expo config plugin to automatically inject the repository into `android/build.gradle`.
+4. Improved Android reader scrolling performance by merging layout requests and scheduling them on the animation frame, fixing dropped frames during fling.
+5. Fixed an iOS `xcodebuild archive` duplicate signature (`File exists`) error under SwiftPM integration by sharing the Pods build output directory for `react-native-compdfkit-pdf`.
+
 ## 3.3.0
 1. Added support for ComPDF SDK for iOS V3.3.0.
 2. Added support for ComPDF SDK for Android V3.3.0.

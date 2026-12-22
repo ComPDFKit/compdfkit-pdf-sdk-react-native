@@ -454,6 +454,9 @@ public class RnPdfView extends FrameLayout implements CPDFCustomEventCallback {
     // add custom event callback
     CPDFCustomEventCallbackHelper.getInstance().addCustomEventCallback(this);
     getViewTreeObserver().addOnGlobalLayoutListener(mOnGlobalLayoutListener);
+    if (isLayoutRequested()) {
+      scheduleLayoutPass();
+    }
     if (themedReactContext != null) {
       emitEvent(createEvent());
     }
@@ -465,6 +468,9 @@ public class RnPdfView extends FrameLayout implements CPDFCustomEventCallback {
   @Override
   protected void onDetachedFromWindow() {
     super.onDetachedFromWindow();
+    // 清理挂起的布局回调，避免离窗后残留调度或阻断下次重新挂载后的重排
+    removeCallbacks(mLayoutRunnable);
+    mLayoutScheduled = false;
     // add custom event callback
     CPDFCustomEventCallbackHelper.getInstance().removeCustomEventCallback(this);
     Log.i("ComPDFKit", "RnPdfView-onDetachedFromWindow()");
@@ -505,10 +511,21 @@ public class RnPdfView extends FrameLayout implements CPDFCustomEventCallback {
     }
   };
 
+  private boolean mLayoutScheduled = false;
+
   private final Runnable mLayoutRunnable = () -> {
+    mLayoutScheduled = false;
+    if (!isAttachedToWindow()) {
+      return;
+    }
+    int width = getWidth();
+    int height = getHeight();
+    if (width <= 0 || height <= 0) {
+      return;
+    }
     measure(
-      MeasureSpec.makeMeasureSpec(getWidth(), MeasureSpec.EXACTLY),
-      MeasureSpec.makeMeasureSpec(getHeight(), MeasureSpec.EXACTLY));
+      MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY),
+      MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY));
     layout(getLeft(), getTop(), getRight(), getBottom());
   };
 
@@ -529,7 +546,23 @@ public class RnPdfView extends FrameLayout implements CPDFCustomEventCallback {
   @Override
   public void requestLayout() {
     super.requestLayout();
-    post(mLayoutRunnable);
+    scheduleLayoutPass();
+  }
+
+  /**
+   * 将同一帧内多次 requestLayout 合并去重，并通过 postOnAnimation 对齐 Choreographer 动画阶段，
+   * 避免同步 Handler.post 被 ViewRootImpl 的 SyncBarrier 阻塞到下一帧之后导致惯性滑动帧率减半。
+   */
+  private void scheduleLayoutPass() {
+    if (mLayoutRunnable == null || mLayoutScheduled) {
+      return;
+    }
+    mLayoutScheduled = true;
+    if (isAttachedToWindow()) {
+      postOnAnimation(mLayoutRunnable);
+    } else {
+      post(mLayoutRunnable);
+    }
   }
 
   /**

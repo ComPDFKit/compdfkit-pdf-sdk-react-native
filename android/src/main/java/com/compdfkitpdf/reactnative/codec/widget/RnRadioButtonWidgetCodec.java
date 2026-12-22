@@ -31,7 +31,7 @@ public class RnRadioButtonWidgetCodec extends RnBaseWidgetCodec {
     map.putString("type", "radioButton");
     map.putBoolean("isChecked", radiobuttonWidget.isChecked());
     map.putString("checkStyle", RnEnumConverter.checkStyleToString(radiobuttonWidget.getCheckStyle()));
-    map.putString("checkColor", RnAppUtils.toHexColor(radiobuttonWidget.getCheckColor()));
+    map.putString("checkColor", RnAppUtils.toHexColor(radiobuttonWidget.getColor()));
   }
 
   /**

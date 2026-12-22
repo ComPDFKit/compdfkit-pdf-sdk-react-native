@@ -68,4 +68,4 @@ yarn --cwd example build:android
 yarn --cwd example ios
 ```
 
-Build success does not verify certificate trust, TSA network access or LTV collection. Exercise those on Android and iOS using the acceptance matrix in `plans/digital-signature-flutter-parity-plan.md` and record any unavailable checks.
+Build success does not verify certificate trust, TSA network access or LTV collection. Exercise those on Android and iOS using the acceptance matrix in `archive/plans/digital-signature-flutter-parity-plan.md` and record any unavailable checks.
